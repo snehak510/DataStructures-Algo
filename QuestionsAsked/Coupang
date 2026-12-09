@@ -1,0 +1,91 @@
+
+Round 1
+
+Maximum Profit
+
+Description
+A delivery person must visit n places over m days, starting from any place. Visiting place i on the jth day provides profit[i][j]. From place i, the delivery person can only move to places between i - k and i + k in one day.
+
+A place can be visited multiple times. Determine the maximum possible profit over m days.
+
+Example
+n = 3
+m = 3
+k = 1
+profit = [[1, 3, 1], [2, 1, 3], [1, 1, 4]]
+
+Optimal route:
+- Day 1: Start at place 2 (profit 2)
+- Day 2: Go to place 1 (profit 3)
+- Day 3: Go to place 2 (profit 3)
+Total profit = 2 + 3 + 3 = 8
+
+Alternative route:
+- Day 1: Start at place 2 (profit 2)
+- Day 2: Go to place 3 (profit 1)
+- Day 3: Go to place 2 (profit 3)
+Total profit = 2 + 1 + 3 = 6
+
+The maximum profit is 8.
+
+Function Description
+Complete the function getMaxProfit in the editor with the following parameter(s):
+- int profit[n][m]: profit[i][j] is the profit value of the ith place on the jth visit
+- int k: the maximum distance that can be traveled in one day
+
+Returns
+- long int: the maximum sum of profit
+
+Constraints
+- 1 <= n, m <= 10^5
+- 2 <= n * m <= 2 * 10^5
+- 1 <= k <= n
+- 0 <= profit[i][j] <= 10^9
+
+Input Format for Custom Testing
+- The first line contains an integer, n, the number of rows of profit.
+- The second line contains an integer, m, the number of columns of profit.
+- Each line i of the n subsequent lines (where 0 <= i < n) contains m space-separated integers, the ith row of profit.
+- The last line contains an integer, k.
+
+Sample Case 0
+Sample Input 0
+3
+3
+1 6 3
+2 4 4
+3 3 1
+1
+
+Sample Output 0
+12
+
+Explanation
+The journey starts at place 2 (1-indexed; profit[1][0] = 2 or profit[2][0] = 3 — here 3 + 6 + 3 = 12 or 2 + 6 + 4 = 12: starting at place 2 (2), moving to place 1 (6), and moving back to place 2 (4) yields 2 + 6 + 4 = 12).
+
+------------------------------------------------------------------------------------------
+
+Round 2 
+
+Implement (code) a Key value store with transactions.
+
+Write a Fully funcitonal code in 25-30 min in interview with test cases
+
+Set
+Get
+Delete are methods in Key value store
+
+for transactions
+Begin
+Commit
+Rollback
+
+------------------------------------------------------------------------------------------
+
+R3 coupang
+
+Come up with overall architecture and components of the backend of a job search portal. It should support the following :
+Job listings management by the employer.
+Search functionality for the job seeker.
+Application for the job by the job seeker.
+Notifications to the users on application status, new job postings etc.

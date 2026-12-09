@@ -10,3 +10,218 @@ HLD
 Transform PoC URL fetcher to production
 
 Please descrive your steps to transform the PoC URL fetcher into a customer facinf API based production service that handles millions of page fetches per day
+
+
+--------------------------------------------------------------------------
+
+
+/*
+Let’s assume we have to build a game of guessing the secret word. In this game, the player gets few attempts to guess a 5 letter secret word. In each guess, the game provides a feedback to the player about how accurate their guess is.
+
+You need to implement a function that simulates this feedback for a single guess against a secret word.
+
+Your function should compare a 5-letter guess to a 5-letter secretWord and return a feedback string of 'G', 'Y', or 'X'.
+
+'G' (Green): The letter is in the correct position.
+
+'Y' (Yellow): The letter is in the secret word but in the wrong position.
+
+'X' (Grey): The letter is not in the secret word at all.
+
+Function Signature (Java):
+
+
+
+Example Test Cases (for your implementation):
+
+generateFeedback("crane", "train") should return "XGGXY"
+
+generateFeedback("crane", "plane") should return "XXGGG"
+
+generateFeedback("crane", "mould") should return "XXXXX"
+
+generateFeedback("crane", "crane") should return "GGGGG"
+
+-------
+
+ You are provided with a specific list of potentialSecrets (a subset of all possible 5 letter words) and a maxAttempts limit. Your solver's goal is to identify the secretWord from this given potentialSecrets list within the maximum number of guesses allowed.
+
+Your solver will make iterative guesses, refine its understanding based on feedback, and select the next best guess.
+
+Input:
+
+secretWord: A String representing the actual 5-letter Wordle secret word. (Your solver should not know this word, it's used by the environment to provide feedback).
+
+possibleSecrets: A List<String> containing words that could be the secret. The secretWord is guaranteed to be present in this list.
+
+maxAttempts: An int indicating the maximum number of guesses allowed to compare with secretWord
+
+Assume that the player always selects the first word from the list of potential secrets as their guess.
+
+Output:
+
+Your function should return a String representing the secretWord if your solver successfully finds it within maxAttempts. If it fails to find the word (i.e., maxAttempts are exhausted before guessing the secretWord correctly), return “ATTEMPTS_OVER”.
+
+You must use the generateFeedback function (from previous part) to obtain feedback after each guess.
+
+public String findSecretWordFromPotentials(String secretWord, List<String> possibleSecrets, int maxAttempts)
+*/
+/*
+
+ X G G X Y
+c - 1
+r
+a
+n
+e
+
+[]
+
+*/
+
+//import java.util.*;
+
+import java.util.ArrayList;
+import java.util.List;
+
+class Solution {
+public static String generateFeedback(String secretWord, String guess) {
+
+    char[] result = new char[5];
+    
+    int[] freq = new int[26];
+    
+    for(int i =0;i<5;i++){
+        if(guess.charAt(i)==secretWord.charAt(i)){
+            result[i] = 'G';
+        }
+        else {
+            freq[secretWord.charAt(i)-'a']++;
+        }
+    }
+    
+    for(int i =0;i<5;i++){
+        if(result[i]=='G'){
+            continue;
+        }
+        
+        int index = guess.charAt(i)-'a';
+        
+        if(freq[index]>0){
+            result[i] ='Y';
+            freq[index]--;
+        }
+        else{
+            result[i]='X';
+        }
+    }
+    
+    return new String(result);
+}
+
+
+
+/*. xggyx
+ maxAttemot = 3
+train
+["crane","plane","mould","train"]
+
+[]
+*/
+
+public static String findSecretWordFromPotentials(String secretWord, List<String> possibleSecrets, int maxAttempts){
+    
+    
+    /*
+    ["crane", “brain”, "crate", "drain", "grace", "trace"]
+secretWord = "drain"
+    
+    */
+    for(int i=0;i<maxAttempts;i++){
+        
+        if(possibleSecrets.isEmpty()){
+            return "INSUFFICIENT WORDS";
+        }
+        
+        String guess = possibleSecrets.get(0);
+        
+        String feedback = generateFeedback(secretWord, guess);
+        
+        if(feedback.equals("GGGGG")){
+            System.out.println("No. of attempts: "+ i);
+            return guess;
+        }
+        
+        List<String> remainingWords = new ArrayList<>();
+        for(String secret:possibleSecrets){
+           // System.out.println("debug "+ secret+ " " + guess);
+            if(generateFeedback(secret, guess).equals(feedback)){
+                remainingWords.add(secret);
+            }
+        }
+        possibleSecrets = remainingWords;
+    }
+    
+    return "“ATTEMPTS_OVER”";
+}
+public static void main(String args[]){
+    String secretWord = "crane";
+    String guess = "train";
+    String guess2 = "plane";
+    String guess3 = "mould";
+    String guess4 = "crane"
+;    
+    System.out.println("generate feedback "+ generateFeedback("crane", "crate"));
+    System.out.println("generate feedback "+ generateFeedback("crane","brain"));
+   System.out.println("generate feedback "+ generateFeedback(secretWord, guess2));
+    System.out.println("generate feedback "+ generateFeedback(secretWord, guess3));
+   System.out.println("generate feedback "+ generateFeedback(secretWord, guess4));
+    
+    
+    //["crane","plane","mould","train"]
+    
+    List<String> list = new ArrayList<>();
+    list.add("crane");
+    list.add("plane");
+    list.add("mould");
+    list.add("train");
+    System.out.println("findSecretWordFromPotentials: " + 
+    findSecretWordFromPotentials("train",list,3));  
+    
+    List<String> list2 = new ArrayList<>();
+    list2.add("crane");
+    list2.add("brain");
+    list2.add("crate");
+    list2.add("drain");
+    list2.add("grace");
+    list2.add("trace");
+    System.out.println("findSecretWordFromPotentials2: " + 
+    findSecretWordFromPotentials("drain",list2,2)); 
+}
+
+}
+
+
+output:
+
+generate feedback GGGXG
+generate feedback XGGXY
+generate feedback XXGGG
+generate feedback XXXXX
+generate feedback GGGGG
+No. of attempts: 1
+findSecretWordFromPotentials: train
+findSecretWordFromPotentials2: “ATTEMPTS_OVER”
+
+
+/*. xggyx
+ maxAttemot = 3
+train
+["crane","plane","mould","train"]
+
+
+["crane", “brain”, "crate", "drain", "grace", "trace"]
+secretWord = "drain"
+
+
+*/

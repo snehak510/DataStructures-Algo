@@ -1,0 +1,60 @@
+Deliveroo
+
+OA 1 
+15 MCQ + 2 AI based question
+
+Round 1 
+
+1. http://leetcode.com/problems/design-authentication-manager/description
+
+------------------------------------------------------------------------------------------------------
+
+Workflow engine from scratch
+
+Description
+At DoorDash, when something goes wrong with an order — delayed, lost, undelivered — support agents need to respond consistently. We want a system that can evaluate an order's current state and automatically decide what action to take: issue a refund, close the request, escalate, etc.
+
+Our system would function by querying a real API that represents order status, checking the order status and follow a rule set defined as a directed acyclic graph to make a decision.
+
+An example DAG could look like this:
+
+Start Node
+    |
+    v
+Check if the order is late?
+  |-- Yes --> Issue Refund --> End
+  |-- No --------------------> End
+
+Build a working end-to-end simulation of this. At minimum, the system should handle a late order triggering a refund. Keep it simple — a working demo matters more than polish.
+
+The simulation should utilize a real API and run continuously, not just once
+
+What we care about:
+- Working end-to-end simulation
+- Reasonable scope decisions under time pressure
+- Using AI effectively to accelerate implementation
+- Components that interact as separate systems
+
+Less important: perfect abstractions, elaborate class hierarchies, low-level polish.
+Use any language, framework, or AI tool you prefer.
+Narrate your thinking as you go.
+
+---------------------------------------------------------------------------------------------------------
+Round 3
+
+
+Design a mobile/web backend application for collecting donations
+
+6 months from now, DoorDash is going to sponsor a charity event releasing a new app that allows people to make a donation to one of 10 charities. (This donation app has nothing to do with DoorDash or food).
+
+Assume we already developed the iOS, Android and web UI frontends. The UI has a form which contains fields for first name, last name, email, payment card info, a dropdown to pick a charity, a dollar amount and finally a big donate button on the bottom.
+
+The app will only really be used for 3 days because the charity event starts on a Friday and will only be online that Friday through Sunday. During those 3 days, millions of donations are expected. We estimate we might collect $100m in donations for the 10 charities we are working with.
+
+We negotiated with a 3rd party payment provider called SuperSimple Payments API who's got a very simple REST API - you POST the payment card info to their endpoint and they return a 201 created response. We really want to use them because they are giving us a nice low transaction fee for each donation since this is a special event for non profits.
+
+The application does not need to disburse money into the 10 non-profit bank accounts - we will dump all of the funds collected in a single account and our CFO will manually write checks out of that account after the donations event is over.
+
+This interview is about how you would construct an application backend that is able to have the best chance at getting all of the $100m in donations within those 3 days.
+
+
