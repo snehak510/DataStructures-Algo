@@ -1,0 +1,171 @@
+Hi, I'm a Software Engineer with around 8 years of experience in backend engineering and building scalable distributed systems.
+
+Currently, I work at Uber, where I've gained experience designing and developing backend services, working with large-scale systems, and solving complex engineering problems.
+
+My core technical strengths are backend development, system design, distributed systems and problem-solving. I primarily work with Java and have experience with technologies across the backend ecosystem.
+
+Over the years, I've also developed a strong interest in system architecture, engineering best practices and building reliable, maintainable systems.
+
+At this stage of my career, I'm looking to take on broader technical ownership, work on challenging problems at scale and continue growing as an engineer. That's what makes this opportunity at Coupang exciting for me.
+
+-----------------------------------------------------------------------------------------------------------------
+
+short vs long term 
+
+**Situation:**
+
+While working at Uber, I was involved in improving our payment transaction blocking mechanism. We had multiple Payment Service Providers (PSPs), and each provider returned its own set of error codes when a payment failed.
+
+Some of these errors indicated that a particular payment source should be blocked from being used again. However, the error codes and their meanings varied across providers.
+
+**Challenge:**
+
+One possible short-term solution was to hardcode individual PSP error codes into our payment-blocking logic.
+
+This would have solved the immediate problem, but as we onboarded more PSPs or providers introduced new error codes, we would have needed additional provider-specific changes. It would also make the logic increasingly difficult to maintain.
+
+**Action:**
+
+I decided to take a more scalable approach.
+
+Instead of directly coupling our blocking logic to individual PSP error codes, I worked on creating a common internal mapping for these errors.
+
+I collaborated with different PSPs to understand which error codes represented conditions where a payment source should be blocked. I then worked with our Risk and UI teams to align on how these errors should be interpreted and acted upon.
+
+The idea was to separate provider-specific error handling from our internal payment-blocking decision logic.
+
+This meant that when we onboarded another PSP or encountered a new provider error code, we could extend the mapping instead of introducing another provider-specific condition throughout the system.
+
+**Result:**
+
+The approach gave us a more maintainable and extensible mechanism for handling payment errors across different providers.
+
+Although it required additional upfront coordination with PSPs and internal teams, it reduced long-term coupling and made it easier to support new providers and error codes.
+
+For me, the important learning was that sometimes investing more effort upfront saves significant engineering complexity as the system evolves.
+
+
+
+-----------------------------------------------------------------------------------------------------------------
+
+
+### Most critical project – Adyen POS terminal integration at Uber
+
+One of the most critical projects I worked on at Uber was integrating Adyen POS terminals into our payment infrastructure.
+
+**Situation:**
+
+We were working on enabling card-present payments through physical POS terminals. Unlike our regular online payment flow, this involved a physical interaction between the customer, the terminal and the payment provider.
+
+We needed to support the complete payment lifecycle, including authorization, capture, charge, void and refund.
+
+This was particularly critical because any inconsistency in transaction processing could result in incorrect payment states, duplicate charges or financial reconciliation issues.
+
+**Task:**
+
+My responsibility was to work on the backend integration with Adyen and design and implement the APIs required to support the different payment operations.
+
+The challenge was to make our existing payment infrastructure work reliably with the POS terminal's interaction model and Adyen's API capabilities.
+
+**Action:**
+
+One of the key architectural decisions was around synchronous versus asynchronous communication.
+
+For authorization, we followed an asynchronous approach because the transaction required customer interaction with the physical terminal. We initiated the authorization request, the customer tapped their card, and we subsequently received the transaction result through a callback.
+
+For other operations, such as capture, charge and void, we evaluated synchronous communication. However, Adyen's synchronous API capabilities and response-time guarantees were not sufficient for our requirements.
+
+We therefore had to design the integration to accommodate asynchronous processing and handle the resulting transaction lifecycle carefully.
+
+Another important aspect was ensuring that each operation was associated with the correct original transaction. For example, a capture had to reference the corresponding authorization, and refunds had to be associated with the original payment.
+
+We also had to consider failure scenarios, retries and transaction-state consistency because a timeout did not necessarily mean that the payment operation had failed at the PSP.
+
+**Result:**
+
+We delivered the backend integration supporting the required POS payment operations.
+
+The project was particularly critical because it involved real financial transactions and physical customer interactions. We had to ensure that the system handled asynchronous responses reliably and maintained transaction correctness across the payment lifecycle.
+
+It was a valuable experience for me because it required thinking beyond individual API implementations and designing the complete lifecycle of a financial transaction, including failure scenarios and external system dependencies.
+
+
+-----------------------------------------------------------------------------------------------------------------
+
+now answer cross team alignment/disagreement
+
+
+One example was when I was working on improving payment-source blocking across multiple Payment Service Providers at Uber.
+
+We had different PSPs returning different error codes for failed transactions. Some of these errors indicated that a particular payment source should be blocked from being used again.
+
+The challenge was that different teams had different interpretations of these errors. The Risk team was focused on preventing risky transactions, while the UI team needed clear and consistent signals to communicate the right experience to customers. We also had to align with individual PSPs because their error codes and semantics varied.
+
+Initially, there were differences in opinion about how these errors should be handled. Instead of allowing each team to implement its own interpretation, I proposed creating a common internal mapping of PSP-specific error codes to standardized internal error categories.
+
+I worked with the PSPs to understand the semantics of their error codes, then collaborated with the Risk and UI teams to agree on which conditions should trigger payment-source blocking and how those decisions should be propagated.
+
+I made sure the discussion was based on actual error scenarios and their business implications rather than individual team preferences.
+
+Eventually, we aligned on a common approach that separated provider-specific error handling from our internal blocking logic.
+
+This made the implementation more consistent across providers and easier to extend when onboarding new PSPs or handling additional error codes.
+
+My biggest takeaway was that cross-team disagreements are often caused by teams optimizing for different objectives. As an engineer, my responsibility was to understand those objectives and find a solution that worked across the entire system rather than just solving one team's problem.
+
+
+-----------------------------------------------------------------------------------------------------------------
+
+
+disagreement
+
+I had a disagreement with the Risk team while working on payment-source blocking across multiple Payment Service Providers at Uber.
+
+The Risk team initially preferred a more aggressive approach where we would block payment sources for a broader set of payment failures to minimize potential fraud.
+
+However, I felt that treating all payment failures equally could negatively impact legitimate customers. For example, insufficient funds or temporary network failures shouldn't necessarily result in permanently blocking a customer's payment source.
+
+I challenged this approach by suggesting that we categorize PSP error codes based on their actual meaning and business implications.
+
+I worked with the PSPs to understand the semantics of their error codes and collaborated with the Risk team to distinguish between permanent failures, temporary failures and errors requiring customer action.
+
+Rather than making the decision based on individual opinions, I used the technical behavior of the error codes and their potential customer impact to drive the discussion.
+
+Eventually, we aligned on a common error-code mapping that standardized how different PSP errors were handled.
+
+This experience taught me that disagreements between teams often come from optimizing for different objectives. My approach is to understand those objectives, bring evidence into the discussion and find a solution that balances business requirements, customer experience and technical maintainability.
+
+
+-----------------------------------------------------------------------------------------------------------------
+
+
+revise the timeline due to delay
+
+
+One example was during the Adyen POS terminal integration at Uber.
+
+I was involved in implementing the backend integration for different payment operations, including authorization, capture, charge, void and refund.
+
+During the initial planning and implementation, I underestimated the complexity of the integration because we relied heavily on the API documentation provided by Adyen. We hadn't done a sufficiently thorough analysis of all possible error codes and transaction scenarios.
+
+As we progressed with implementation and integration testing, we discovered that some error scenarios were not adequately documented. We had to go back to Adyen for clarification on the expected behavior. This introduced external dependencies because we had to wait for their responses before finalizing certain parts of our implementation.
+
+We also identified some business scenarios that we hadn't considered during the initial design.
+
+For example, in Uber Rides, the final fare could increase if the route changed or the trip took longer than expected. In such cases, the final amount could be higher than the amount we had initially authorized.
+
+Our initial assumption was that we could simply capture the same authorization. However, we discovered that this wouldn't be sufficient when the final fare exceeded the authorized amount. We needed to understand how to handle the additional amount and the corresponding payment flow with Adyen.
+
+These gaps meant that we had to revisit parts of our design, clarify the expected behavior with Adyen and perform additional implementation and testing. As a result, I had to communicate a revised delivery timeline.
+
+To resolve this, I took ownership of the gaps and worked on three things.
+
+First, I created a list of unresolved PSP behaviors and error scenarios so that we could systematically track questions and get clarity from Adyen.
+
+Second, I revisited the payment lifecycle and worked with the relevant teams to identify additional scenarios, including fare increases, partial captures, cancellations and refunds.
+
+Third, I communicated the newly identified dependencies and revised estimates to the stakeholders instead of trying to meet the original deadline by compromising on the implementation.
+
+The experience changed how I approached external integrations. I realized that API documentation alone isn't sufficient for estimating complex payment integrations. We also need to validate edge cases, understand business-specific transaction flows and clarify undocumented PSP behavior before committing to a timeline.
+
+Since then, I've become more deliberate about conducting technical discovery, maintaining an integration-question checklist and involving external dependencies earlier in the design phase.
